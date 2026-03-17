@@ -1,5 +1,5 @@
 import React from 'react';
-import PropertyCard from './PropertyCard';
+import PropertyCard from '../PropertyCard';
 import { featuredProperties } from '@/lib/mockData';
 import Link from 'next/link';
 

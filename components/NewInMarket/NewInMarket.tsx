@@ -1,5 +1,5 @@
 import React from 'react';
-import PropertyCard from './PropertyCard';
+import PropertyCard from '../PropertyCard';
 import { marketProperties } from '@/lib/mockData';
 
 export default function NewInMarket() {
