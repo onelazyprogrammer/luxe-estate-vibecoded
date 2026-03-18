@@ -10,6 +10,7 @@ export interface Property {
   type: 'sale' | 'rent';
   status: string | null;
   image: string;
+  images: string[];
   beds: number;
   baths: number;
   area: number;
@@ -68,4 +69,19 @@ export async function getFeaturedProperties(): Promise<Property[]> {
   }
 
   return (data as Property[]) ?? [];
+}
+
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .eq('slug', slug)
+    .single();
+
+  if (error) {
+    if (error.code === 'PGRST116') return null; // Not found
+    throw new Error(`Failed to fetch property: ${error.message}`);
+  }
+
+  return data as Property;
 }

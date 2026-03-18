@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Property } from '@/lib/properties';
 
 interface PropertyCardProps {
@@ -15,7 +16,7 @@ export default function PropertyCard({ property, format = 'standard', className 
 
   if (format === 'featured') {
     return (
-      <div className={`group relative rounded-xl overflow-hidden shadow-soft bg-white cursor-pointer ${className}`}>
+      <Link href={`/properties/${property.slug}`} className={`block group relative rounded-xl overflow-hidden shadow-soft bg-white cursor-pointer ${className}`}>
         <div className="aspect-[4/3] w-full overflow-hidden relative">
           <img
             alt={property.title}
@@ -54,13 +55,13 @@ export default function PropertyCard({ property, format = 'standard', className 
             </div>
           </div>
         </div>
-      </div>
+      </Link>
     );
   }
 
   // Standard format
   return (
-    <article className={`bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${className}`}>
+    <Link href={`/properties/${property.slug}`} className={`block bg-white rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${className}`}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           alt={property.title}
@@ -95,6 +96,6 @@ export default function PropertyCard({ property, format = 'standard', className 
           </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
