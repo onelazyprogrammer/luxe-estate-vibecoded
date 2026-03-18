@@ -29,6 +29,9 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .pagination-btn {
+    @apply px-4 py-2 bg-white border border-nordic-dark/10 hover:border-mosque hover:text-mosque text-nordic-dark text-sm font-medium rounded-lg transition-all hover:shadow-md;
+  }
 }
 
 :root {
