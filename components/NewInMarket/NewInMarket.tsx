@@ -27,31 +27,13 @@ export default function NewInMarket({ properties }: NewInMarketProps) {
         </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {properties.map((property) => {
-          // Map DB shape to the PropertyCard property format
-          const cardProperty = {
-            id: property.id,
-            title: property.title,
-            location: property.location,
-            price: property.price,
-            pricePerMonth: property.price_per_month ?? undefined,
-            type: property.type,
-            status: property.status ?? undefined,
-            image: property.image,
-            beds: property.beds,
-            baths: property.baths,
-            area: property.area,
-            isFeatured: property.is_featured,
-          };
-
-          return (
-            <PropertyCard
-              key={property.id}
-              property={cardProperty}
-              format="standard"
-            />
-          );
-        })}
+        {properties.map((property) => (
+          <PropertyCard
+            key={property.id}
+            property={property}
+            format="standard"
+          />
+        ))}
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Property } from '@/lib/mockData';
+import { Property } from '@/lib/properties';
 
 interface PropertyCardProps {
   property: Property;
@@ -11,7 +11,7 @@ export default function PropertyCard({ property, format = 'standard', className 
   const isSale = property.type === 'sale';
   const priceDisplay = isSale 
     ? `$${property.price.toLocaleString()}` 
-    : `$${property.pricePerMonth?.toLocaleString() || property.price.toLocaleString()}`;
+    : `$${property.price_per_month?.toLocaleString() || property.price.toLocaleString()}`;
 
   if (format === 'featured') {
     return (

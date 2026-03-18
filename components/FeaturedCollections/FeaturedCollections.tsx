@@ -1,9 +1,13 @@
 import React from 'react';
 import PropertyCard from '../PropertyCard';
-import { featuredProperties } from '@/lib/mockData';
+import { getFeaturedProperties } from '@/lib/properties';
 import Link from 'next/link';
 
-export default function FeaturedCollections() {
+export default async function FeaturedCollections() {
+  const featuredProperties = await getFeaturedProperties();
+
+  if (featuredProperties.length === 0) return null;
+
   return (
     <section className="mb-16">
       <div className="flex items-end justify-between mb-8">

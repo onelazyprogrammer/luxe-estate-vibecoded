@@ -55,3 +55,17 @@ export async function getMarketProperties(
     totalPages: Math.ceil(total / pageSize),
   };
 }
+
+export async function getFeaturedProperties(): Promise<Property[]> {
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .eq('is_featured', true)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    throw new Error(`Failed to fetch featured properties: ${error.message}`);
+  }
+
+  return (data as Property[]) ?? [];
+}
