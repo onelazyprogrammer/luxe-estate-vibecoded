@@ -21,7 +21,7 @@ export default function PropertyCard({ property, format = 'standard', className 
           <img
             alt={property.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src={property.image}
+            src={property.images[0]}
           />
           {property.status && (
             <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark">
@@ -66,7 +66,7 @@ export default function PropertyCard({ property, format = 'standard', className 
         <img
           alt={property.title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          src={property.image}
+          src={property.images[0]}
         />
         <button className="absolute top-3 right-3 p-2 bg-white/90 rounded-full hover:bg-mosque hover:text-white transition-colors text-nordic-dark">
           <span className="material-icons text-lg">favorite_border</span>

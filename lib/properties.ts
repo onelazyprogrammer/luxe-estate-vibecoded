@@ -9,7 +9,6 @@ export interface Property {
   price_per_month: number | null;
   type: 'sale' | 'rent';
   status: string | null;
-  image: string;
   images: string[];
   beds: number;
   baths: number;

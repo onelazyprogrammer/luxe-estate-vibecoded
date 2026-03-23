@@ -22,11 +22,6 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
     notFound();
   }
 
-  // Ensure images array has at least one image
-  const images = property.images && property.images.length > 0 
-    ? property.images 
-    : [property.image];
-
   return (
     <div className="bg-clear-day text-nordic selection:bg-mosque/20 min-h-screen pb-20">
       <Navbar />
@@ -35,7 +30,7 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
           
           <div className="lg:col-span-8 space-y-4">
-            <PropertyGallery images={images} status={property.status} type={property.type} title={property.title} />
+            <PropertyGallery images={property.images} status={property.status} type={property.type} title={property.title} />
           </div>
 
           <div className="lg:col-span-4 relative">
