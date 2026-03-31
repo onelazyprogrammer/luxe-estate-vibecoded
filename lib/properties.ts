@@ -30,16 +30,27 @@ export const PAGE_SIZE = 8;
 export async function getMarketProperties(
   page: number = 1,
   pageSize: number = PAGE_SIZE,
+  query?: string,
+  propertyType?: string,
 ): Promise<PaginatedProperties> {
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
-  const { data, count, error } = await supabase
+  let queryBuilder = supabase
     .from('properties')
     .select('*', { count: 'exact' })
     .eq('is_featured', false)
-    .order('created_at', { ascending: true })
-    .range(from, to);
+    .order('created_at', { ascending: true });
+
+  if (query) {
+    queryBuilder = queryBuilder.or(`title.ilike.%${query}%,location.ilike.%${query}%`);
+  }
+
+  if (propertyType && propertyType !== 'All') {
+    queryBuilder = queryBuilder.ilike('title', `%${propertyType}%`);
+  }
+
+  const { data, count, error } = await queryBuilder.range(from, to);
 
   if (error) {
     throw new Error(`Failed to fetch properties: ${error.message}`);
@@ -61,7 +72,8 @@ export async function getFeaturedProperties(): Promise<Property[]> {
     .from('properties')
     .select('*')
     .eq('is_featured', true)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .limit(2);
 
   if (error) {
     throw new Error(`Failed to fetch featured properties: ${error.message}`);
