@@ -1,4 +1,8 @@
+'use client';
+
+import React from 'react';
 import Link from 'next/link';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface PaginationProps {
   currentPage: number;
@@ -6,6 +10,7 @@ interface PaginationProps {
 }
 
 export default function Pagination({ currentPage, totalPages }: PaginationProps) {
+  const { t } = useLanguage();
   if (totalPages <= 1) return null;
 
   const isFirst = currentPage === 1;
@@ -37,11 +42,11 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
       {/* Previous */}
       {isFirst ? (
         <span className="pagination-btn opacity-40 cursor-not-allowed">
-          ← Prev
+          ← {t.pagination.prev}
         </span>
       ) : (
         <Link href={`?page=${prevPage}`} className="pagination-btn">
-          ← Prev
+          ← {t.pagination.prev}
         </Link>
       )}
 
@@ -71,11 +76,11 @@ export default function Pagination({ currentPage, totalPages }: PaginationProps)
       {/* Next */}
       {isLast ? (
         <span className="pagination-btn opacity-40 cursor-not-allowed">
-          Next →
+          {t.pagination.next} →
         </span>
       ) : (
         <Link href={`?page=${nextPage}`} className="pagination-btn">
-          Next →
+          {t.pagination.next} →
         </Link>
       )}
     </div>

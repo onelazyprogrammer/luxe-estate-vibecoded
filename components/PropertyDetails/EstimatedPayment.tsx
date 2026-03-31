@@ -1,7 +1,11 @@
+'use client';
+
 import React from 'react';
 import { Property } from '@/lib/properties';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function EstimatedPayment({ property }: { property: Property }) {
+  const { t } = useLanguage();
   if (property.type === 'rent') return null;
 
   // Simple calculation: 20% down, 6% interest, 30 years
@@ -18,14 +22,14 @@ export default function EstimatedPayment({ property }: { property: Property }) {
           <span className="material-icons">calculate</span>
         </div>
         <div>
-          <h3 className="font-semibold text-nordic">Estimated Payment</h3>
+          <h3 className="font-semibold text-nordic">{t.payment.title}</h3>
           <p className="text-sm text-nordic/60">
-            Starting from <strong className="text-mosque">${formattedPayment}/mo</strong> with 20% down
+            {t.payment.startingFrom} <strong className="text-mosque">${formattedPayment}{t.propertyCard.perMonth}</strong> {t.payment.withDown}
           </p>
         </div>
       </div>
       <button className="whitespace-nowrap px-4 py-2 bg-white border border-nordic/10 rounded-lg text-sm font-semibold hover:border-mosque transition-colors text-nordic">
-        Calculate Mortgage
+        {t.payment.calculateMortgage}
       </button>
     </div>
   );

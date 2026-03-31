@@ -1,28 +1,32 @@
+'use client';
+
 import React from 'react';
 import PropertyCard from '../PropertyCard';
 import { Property } from '@/lib/properties';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface NewInMarketProps {
   properties: Property[];
 }
 
 export default function NewInMarket({ properties }: NewInMarketProps) {
+  const { t } = useLanguage();
   return (
     <section>
       <div className="flex items-end justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-light text-nordic-dark">New in Market</h2>
-          <p className="text-nordic-muted mt-1 text-sm">Fresh opportunities added this week.</p>
+          <h2 className="text-2xl font-light text-nordic-dark">{t.market.title}</h2>
+          <p className="text-nordic-muted mt-1 text-sm">{t.market.subtitle}</p>
         </div>
         <div className="hidden md:flex bg-white p-1 rounded-lg">
           <button className="px-4 py-1.5 rounded-md text-sm font-medium bg-nordic-dark text-white shadow-sm">
-            All
+            {t.market.all}
           </button>
           <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">
-            Buy
+            {t.market.buy}
           </button>
           <button className="px-4 py-1.5 rounded-md text-sm font-medium text-nordic-muted hover:text-nordic-dark">
-            Rent
+            {t.market.rent}
           </button>
         </div>
       </div>

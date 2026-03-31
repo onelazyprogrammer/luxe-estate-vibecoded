@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import FiltersModal from '../FiltersModal/FiltersModal';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function HeroSection() {
   const router = useRouter();
@@ -12,6 +13,7 @@ export default function HeroSection() {
 
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState(currentQuery);
+  const { t } = useLanguage();
 
   const handleTypeClick = (type: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -47,9 +49,9 @@ export default function HeroSection() {
     <section className="py-12 md:py-16">
       <div className="max-w-3xl mx-auto text-center space-y-8">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark leading-tight">
-          Find your{' '}
+          {t.hero.title}{' '}
           <span className="relative inline-block">
-            <span className="relative z-10 font-medium">sanctuary</span>
+            <span className="relative z-10 font-medium">{t.hero.titleHighlight}</span>
             <span className="absolute bottom-2 left-0 w-full h-3 bg-mosque/20 -rotate-1 z-0"></span>
           </span>
           .
@@ -62,7 +64,7 @@ export default function HeroSection() {
           </div>
           <input
             className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white text-nordic-dark shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white transition-all text-lg outline-none"
-            placeholder="Search by city, neighborhood, or address..."
+            placeholder={t.hero.searchPlaceholder}
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -72,7 +74,7 @@ export default function HeroSection() {
             onClick={handleSearch}
             className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20"
           >
-            Search
+            {t.hero.searchButton}
           </button>
         </div>
         
@@ -89,7 +91,7 @@ export default function HeroSection() {
                     : 'bg-white border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5'
                 }`}
               >
-                {type}
+                {t.hero.propertyTypes[type.toLowerCase() as keyof typeof t.hero.propertyTypes]}
               </button>
             );
           })}
@@ -100,7 +102,7 @@ export default function HeroSection() {
             onClick={() => setIsFiltersOpen(true)}
             className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark font-medium text-sm hover:bg-black/5 transition-colors"
           >
-            <span className="material-icons text-base">tune</span> Filters
+            <span className="material-icons text-base">tune</span> {t.hero.filters}
           </button>
         </div>
       </div>

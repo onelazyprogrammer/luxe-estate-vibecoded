@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Property } from '@/lib/properties';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface PropertyCardProps {
   property: Property;
@@ -9,6 +12,7 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property, format = 'standard', className = '' }: PropertyCardProps) {
+  const { t } = useLanguage();
   const isSale = property.type === 'sale';
   const priceDisplay = isSale 
     ? `$${property.price.toLocaleString()}` 
@@ -45,10 +49,10 @@ export default function PropertyCard({ property, format = 'standard', className 
           </div>
           <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5">
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">king_bed</span> {property.beds} Beds
+              <span className="material-icons text-lg">king_bed</span> {property.beds} {t.propertyCard.beds}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">bathtub</span> {property.baths} Baths
+              <span className="material-icons text-lg">bathtub</span> {property.baths} {t.propertyCard.baths}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
               <span className="material-icons text-lg">square_foot</span> {property.area.toLocaleString()} m²
@@ -72,14 +76,14 @@ export default function PropertyCard({ property, format = 'standard', className 
           <span className="material-icons text-lg">favorite_border</span>
         </button>
         <div className={`absolute bottom-3 left-3 ${isSale ? 'bg-nordic-dark/90' : 'bg-mosque/90'} text-white text-xs font-bold px-2 py-1 rounded`}>
-          {isSale ? 'FOR SALE' : 'FOR RENT'}
+          {isSale ? t.propertyCard.forSale : t.propertyCard.forRent}
         </div>
       </div>
       <div className="p-4 flex flex-col flex-grow">
         <div className="flex justify-between items-baseline mb-2">
           <h3 className="font-bold text-lg text-nordic-dark">
             {priceDisplay}
-            {!isSale && <span className="text-sm font-normal text-nordic-muted">/mo</span>}
+            {!isSale && <span className="text-sm font-normal text-nordic-muted">{t.propertyCard.perMonth}</span>}
           </h3>
         </div>
         <h4 className="text-nordic-dark font-medium truncate mb-1">{property.title}</h4>
