@@ -5,6 +5,7 @@ const en = {
     rent: 'Rent',
     sell: 'Sell',
     savedHomes: 'Saved Homes',
+    signOut: 'Sign Out',
   },
 
   // Hero Section

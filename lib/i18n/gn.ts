@@ -7,6 +7,7 @@ const gn: Translations = {
     rent: 'Alquila',
     sell: 'Vende',
     savedHomes: 'Óga Ñongatu',
+    signOut: 'Sẽ',
   },
 
   // Hero Section

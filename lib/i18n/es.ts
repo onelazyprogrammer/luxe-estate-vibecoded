@@ -7,6 +7,7 @@ const es: Translations = {
     rent: 'Alquilar',
     sell: 'Vender',
     savedHomes: 'Casas Guardadas',
+    signOut: 'Cerrar Sesión',
   },
 
   // Hero Section

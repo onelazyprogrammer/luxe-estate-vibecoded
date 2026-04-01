@@ -4,10 +4,16 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import LanguageSelector from '../LanguageSelector/LanguageSelector';
 import { useLanguage } from '@/context/LanguageContext';
+import { useAuth } from '@/context/AuthContext';
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
+  const { user, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-background-light/95 backdrop-blur-md border-b border-nordic-dark/10">
@@ -44,17 +50,35 @@ export default function Navbar() {
               <span className="material-icons">notifications_none</span>
               <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light"></span>
             </button>
-            <button className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 ml-2">
-              <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-transparent hover:ring-mosque transition-all">
-                <img
-                  alt="Profile"
-                  className="w-full h-full object-cover"
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                />
+            
+            {user ? (
+              <div className="flex items-center gap-3 pl-3 border-l border-nordic-dark/10 ml-2">
+                <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-nordic-dark/5 shadow-sm">
+                  <img
+                    alt={user.user_metadata.full_name || "Profile"}
+                    className="w-full h-full object-cover"
+                    src={user.user_metadata.avatar_url || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"}
+                  />
+                </div>
+                <button
+                  onClick={handleSignOut}
+                  title={t.nav.signOut}
+                  className="w-8 h-8 flex items-center justify-center rounded-full text-nordic-dark/60 hover:text-red-500 hover:bg-red-50 transition-all"
+                >
+                  <span className="material-icons text-lg">logout</span>
+                </button>
               </div>
-            </button>
-            <button 
-              className="md:hidden text-nordic-dark ml-4 flex items-center justify-center cursor-pointer" 
+            ) : (
+              <Link
+                href="/login"
+                className="flex items-center justify-center px-5 py-2.5 bg-mosque text-white rounded-lg text-sm font-medium hover:bg-mosque/90 transition-all shadow-soft active:scale-95 ml-2"
+              >
+                Sign In
+              </Link>
+            )}
+
+            <button
+              className="md:hidden text-nordic-dark ml-4 flex items-center justify-center cursor-pointer"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               <span className="material-icons">{isMobileMenuOpen ? 'close' : 'menu'}</span>
