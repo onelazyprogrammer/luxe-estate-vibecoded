@@ -9,7 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
-  const { user, signOut } = useAuth();
+  const { user, signOut, role } = useAuth();
 
   const handleSignOut = async () => {
     await signOut();
@@ -39,6 +39,14 @@ export default function Navbar() {
             <Link href="#" className="text-nordic-dark/70 hover:text-nordic-dark font-medium text-sm hover:border-b-2 hover:border-nordic-dark/20 px-1 py-1 transition-all">
               {t.nav.savedHomes}
             </Link>
+            {role === 'admin' && (
+              <Link 
+                href="/admin/properties" 
+                className="bg-red-500 hover:bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-sm transition-all animate-pulse"
+              >
+                ADMIN DASHBOARD
+              </Link>
+            )}
           </div>
 
           <div className="flex items-center space-x-6">
@@ -94,6 +102,9 @@ export default function Navbar() {
           <Link href="#" className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5">{t.nav.rent}</Link>
           <Link href="#" className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5">{t.nav.sell}</Link>
           <Link href="#" className="block px-3 py-2 rounded-md text-base font-medium text-nordic-dark hover:bg-black/5">{t.nav.savedHomes}</Link>
+          {role === 'admin' && (
+            <Link href="/admin/properties" className="block px-3 py-2 rounded-md text-base font-bold bg-red-500 text-white shadow-sm mt-2">ADMIN DASHBOARD</Link>
+          )}
         </div>
       </div>
     </nav>
