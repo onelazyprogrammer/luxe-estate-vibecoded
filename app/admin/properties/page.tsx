@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase-server';
 import { Property } from '@/lib/properties';
 import Pagination from '@/components/Pagination/Pagination';
+import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,9 +52,9 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
           <button className="bg-white border border-zinc-200 text-nordic hover:bg-zinc-50 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm inline-flex items-center gap-2">
             <span className="material-icons text-base">filter_list</span> Filtrar
           </button>
-          <button className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+          <Link href="/admin/properties/new" className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2">
             <span className="material-icons text-base">add</span> Añadir Nueva Propiedad
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -148,9 +149,9 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
               </span>
             </div>
             <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-              <button className="p-2 rounded-lg text-zinc-400 hover:text-mosque hover:bg-mosque/10 transition-all" title="Editar Propiedad">
+              <Link href={`/admin/properties/${property.id}/edit`} className="p-2 rounded-lg text-zinc-400 hover:text-mosque hover:bg-mosque/10 transition-all" title="Editar Propiedad">
                 <span className="material-icons text-xl">edit</span>
-              </button>
+              </Link>
               <button className="p-2 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all" title="Eliminar Propiedad">
                 <span className="material-icons text-xl">delete_outline</span>
               </button>

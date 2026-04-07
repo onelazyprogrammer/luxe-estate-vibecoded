@@ -15,6 +15,11 @@ export interface Property {
   area: number;
   is_featured: boolean;
   created_at: string;
+  description?: string;
+  year_built?: number;
+  parking?: number;
+  amenities?: string[];
+  property_type?: string;
 }
 
 export interface PaginatedProperties {
