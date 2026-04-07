@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase-server';
 import { Property } from '@/lib/properties';
-import AdminPagination from '../components/AdminPagination';
+import Pagination from '@/components/Pagination/Pagination';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,11 +44,11 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
     <div className="flex flex-col min-h-full">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-nordic dark:text-white tracking-tight">Mis Propiedades</h1>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-1">Gestiona tu portafolio y realiza un seguimiento del rendimiento.</p>
+          <h1 className="text-3xl font-bold text-nordic tracking-tight">Mis Propiedades</h1>
+          <p className="text-zinc-500 mt-1">Gestiona tu portafolio y realiza un seguimiento del rendimiento.</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-nordic dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm inline-flex items-center gap-2">
+          <button className="bg-white border border-zinc-200 text-nordic hover:bg-zinc-50 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm inline-flex items-center gap-2">
             <span className="material-icons text-base">filter_list</span> Filtrar
           </button>
           <button className="bg-mosque hover:bg-mosque/90 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-mosque/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2">
@@ -58,37 +58,37 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-        <div className="bg-white dark:bg-zinc-900 p-5 rounded-xl border border-zinc-100 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-zinc-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Total de Listados</p>
-            <p className="text-2xl font-bold text-nordic dark:text-white mt-1">{count || 0}</p>
+            <p className="text-sm font-medium text-zinc-500">Total de Listados</p>
+            <p className="text-2xl font-bold text-nordic mt-1">{count || 0}</p>
           </div>
           <div className="h-10 w-10 rounded-full bg-mosque/10 flex items-center justify-center text-mosque">
             <span className="material-icons">apartment</span>
           </div>
         </div>
-        <div className="bg-white dark:bg-zinc-900 p-5 rounded-xl border border-zinc-100 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-zinc-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Propiedades Activas</p>
-            <p className="text-2xl font-bold text-nordic dark:text-white mt-1">{activeCount}</p>
+            <p className="text-sm font-medium text-zinc-500">Propiedades Activas</p>
+            <p className="text-2xl font-bold text-nordic mt-1">{activeCount}</p>
           </div>
           <div className="h-10 w-10 rounded-full bg-hint-green/30 flex items-center justify-center text-mosque">
             <span className="material-icons">check_circle</span>
           </div>
         </div>
-        <div className="bg-white dark:bg-zinc-900 p-5 rounded-xl border border-zinc-100 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-zinc-100 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">Ventas Pendientes</p>
-            <p className="text-2xl font-bold text-nordic dark:text-white mt-1">{pendingCount}</p>
+            <p className="text-sm font-medium text-zinc-500">Ventas Pendientes</p>
+            <p className="text-2xl font-bold text-nordic mt-1">{pendingCount}</p>
           </div>
-          <div className="h-10 w-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+          <div className="h-10 w-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
             <span className="material-icons">pending</span>
           </div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-        <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-zinc-50/50 dark:bg-zinc-800/50 border-b border-zinc-100 dark:border-zinc-800 text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+      <div className="bg-white rounded-xl shadow-sm border border-zinc-200 overflow-hidden">
+        <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-zinc-50/50 border-b border-zinc-100 text-xs font-semibold text-zinc-500 uppercase tracking-wider">
           <div className="col-span-6">Detalles de la Propiedad</div>
           <div className="col-span-2">Precio</div>
           <div className="col-span-2">Estado</div>
@@ -96,9 +96,9 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
         </div>
 
         {properties?.map((property: Property) => (
-          <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-zinc-100 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors items-center">
+          <div key={property.id} className="group grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 border-b border-zinc-100 hover:bg-zinc-50 transition-colors items-center">
             <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
-              <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+              <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-zinc-200">
                 {property.images && property.images[0] ? (
                   <img 
                     src={property.images[0]} 
@@ -112,19 +112,19 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
                 )}
               </div>
               <div>
-                <h3 className="text-lg font-bold text-nordic dark:text-white group-hover:text-mosque transition-colors cursor-pointer">{property.title}</h3>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">{property.location}</p>
-                <div className="flex items-center gap-3 mt-1.5 text-xs text-zinc-400 dark:text-zinc-500">
+                <h3 className="text-lg font-bold text-nordic group-hover:text-mosque transition-colors cursor-pointer">{property.title}</h3>
+                <p className="text-sm text-zinc-500">{property.location}</p>
+                <div className="flex items-center gap-3 mt-1.5 text-xs text-zinc-400">
                   <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bed</span> {property.beds} Hab</span>
-                  <span className="w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span className="w-1 h-1 rounded-full bg-zinc-300"></span>
                   <span className="flex items-center gap-1"><span className="material-icons text-[14px]">bathtub</span> {property.baths} Baños</span>
-                  <span className="w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                  <span className="w-1 h-1 rounded-full bg-zinc-300"></span>
                   <span>{property.area} m²</span>
                 </div>
               </div>
             </div>
             <div className="col-span-6 md:col-span-2">
-              <div className="text-base font-semibold text-nordic dark:text-zinc-200">{currencyFormatter.format(property.price)}</div>
+              <div className="text-base font-semibold text-nordic">{currencyFormatter.format(property.price)}</div>
               {property.price_per_month && (
                 <div className="text-xs text-zinc-400">Mensual: {currencyFormatter.format(property.price_per_month)}</div>
               )}
@@ -134,8 +134,8 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
                 property.status === 'active' || !property.status
                   ? 'bg-hint-green/30 text-mosque border-mosque/10'
                   : property.status === 'pending'
-                    ? 'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800'
-                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700'
+                    ? 'bg-orange-100 text-orange-700 border-orange-200'
+                    : 'bg-zinc-100 text-zinc-600 border-zinc-200'
               }`}>
                 <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${
                   property.status === 'active' || !property.status
@@ -158,12 +158,12 @@ export default async function AdminPropertiesPage({ searchParams }: Props) {
           </div>
         ))}
 
-        <AdminPagination 
-          currentPage={page} 
-          totalCount={count || 0} 
-          pageSize={PAGE_SIZE} 
-          baseUrl="/admin/properties" 
-        />
+        <div className="bg-zinc-50 border-t border-zinc-100 py-4">
+          <Pagination 
+            currentPage={page} 
+            totalPages={Math.ceil((count || 0) / PAGE_SIZE)} 
+          />
+        </div>
       </div>
     </div>
   );

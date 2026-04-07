@@ -43,7 +43,7 @@ export default function RoleSelector({ userId, currentRole }: RoleSelectorProps)
       <button
         onClick={() => !isLoading && setIsOpen(!isOpen)}
         disabled={isLoading}
-        className={`inline-flex items-center px-4 py-2 border border-nordic/10 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm text-xs font-medium rounded-lg text-nordic dark:text-gray-300 hover:bg-nordic hover:text-white dark:hover:bg-primary/20 focus:outline-none transition-colors w-full md:w-auto justify-center disabled:opacity-50`}
+        className={`inline-flex items-center px-4 py-2 border border-nordic/10 bg-white shadow-sm text-xs font-medium rounded-lg text-nordic hover:bg-nordic hover:text-white focus:outline-none transition-colors w-full md:w-auto justify-center disabled:opacity-50`}
       >
         {isLoading ? 'Actualizando...' : 'Cambiar Rol'}
         <span className="material-icons text-[16px] ml-2">
@@ -98,7 +98,7 @@ export default function RoleSelector({ userId, currentRole }: RoleSelectorProps)
       )}
       {error && (
         <div className="absolute top-full left-0 mt-1 whitespace-nowrap">
-          <span className="text-[10px] text-red-500 px-1 bg-white dark:bg-gray-800 rounded shadow-sm border border-red-200 dark:border-red-900/50">
+          <span className="text-[10px] text-red-500 px-1 bg-white rounded shadow-sm border border-red-200">
             {error}
           </span>
         </div>
