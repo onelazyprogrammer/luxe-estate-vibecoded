@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Luxe Estate
 
-## Getting Started
+Aplicación inmobiliaria premium construida con **Next.js 16**, **Tailwind CSS 4** y **Supabase**.
 
-First, run the development server:
+> Este proyecto fue desarrollado íntegramente mediante **vibe coding con Antigravity**, siguiendo el tutorial de [DevTalles](https://devtalles.com). No se escribió prácticamente código a mano: las instrucciones, guías de diseño y referencias visuales en la carpeta `antigravity/` fueron la fuente de verdad que el modelo utilizó para construir la aplicación.
+
+---
+
+## ¿Qué hace?
+
+Luxe Estate es un marketplace de bienes raíces de lujo con las siguientes funcionalidades:
+
+- **Catálogo de propiedades** con búsqueda, filtros por tipo y paginación.
+- **Detalle de propiedad** con galería de imágenes y mapa interactivo (Leaflet) para ver y seleccionar la ubicación exacta.
+- **Autenticación** con Supabase Auth (login / logout).
+- **Panel de administración** (`/admin`) protegido por roles:
+  - Gestión de propiedades: crear, editar y listar.
+  - Gestión de usuarios: directorio paginado con selector de roles.
+- **Control de acceso** mediante middleware de Next.js que valida sesión y rol `admin` en Supabase antes de permitir el acceso al panel.
+- **Internacionalización** (i18n) integrada en la capa de datos.
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Estilos | Tailwind CSS 4 |
+| Base de datos / Auth | Supabase |
+| Mapas | Leaflet + react-leaflet |
+| Lenguaje | TypeScript |
+
+## Cómo correrlo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La app queda disponible en [http://localhost:8000](http://localhost:8000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Para el build de producción:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build
+pnpm start
+```
 
-## Learn More
+## Variables de entorno
 
-To learn more about Next.js, take a look at the following resources:
+Crear un archivo `.env.local` con las claves de tu proyecto en Supabase:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura relevante
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+antigravity/       # Instrucciones, guías de diseño y referencias para el vibe coding
+app/
+  page.tsx         # Página principal con catálogo
+  properties/      # Detalle de propiedad
+  admin/           # Panel de administración (propiedades y usuarios)
+  auth/ login/     # Flujo de autenticación
+components/        # Componentes reutilizables (Navbar, PropertyCard, Pagination, etc.)
+lib/               # Lógica de acceso a datos con Supabase
+middleware.ts      # Protección de rutas /admin por sesión y rol
+```
