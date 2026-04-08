@@ -20,6 +20,8 @@ export interface Property {
   parking?: number;
   amenities?: string[];
   property_type?: string;
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface PaginatedProperties {

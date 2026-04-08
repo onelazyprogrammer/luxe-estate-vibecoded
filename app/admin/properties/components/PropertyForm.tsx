@@ -1,9 +1,12 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Property } from '@/lib/properties';
+
+const LocationPicker = dynamic(() => import('./LocationPicker'), { ssr: false });
 
 interface PropertyFormProps {
   initialData?: Property;
@@ -32,6 +35,8 @@ export default function PropertyForm({ initialData, isEditing = false }: Propert
     parking: initialData?.parking || 0,
     amenities: initialData?.amenities || [] as string[],
     is_featured: initialData?.is_featured || false,
+    latitude: initialData?.latitude || -25.2637,
+    longitude: initialData?.longitude || -57.5759,
   });
 
   const [images, setImages] = useState<string[]>(initialData?.images || []);
@@ -44,7 +49,7 @@ export default function PropertyForm({ initialData, isEditing = false }: Propert
     const { id, value, type } = e.target;
     setFormData(prev => ({
       ...prev,
-      [id]: type === 'number' ? parseFloat(value) : value
+      [id]: type === 'number' ? (id === 'latitude' || id === 'longitude' ? parseFloat(value) : parseInt(value) || 0) : value
     }));
   };
 
@@ -112,6 +117,8 @@ export default function PropertyForm({ initialData, isEditing = false }: Propert
 
     const propertyData = {
       ...formData,
+      latitude: Number(formData.latitude),
+      longitude: Number(formData.longitude),
       images,
       slug: isEditing ? initialData?.slug : `${slug}-${Date.now()}`,
     };
@@ -384,6 +391,38 @@ export default function PropertyForm({ initialData, isEditing = false }: Propert
                   onChange={handleInputChange}
                   placeholder="Calle, Ciudad, Código Postal" 
                   type="text" 
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-nordic mb-1.5 font-sf-pro" htmlFor="latitude">Latitud</label>
+                  <input 
+                    className="w-full px-4 py-2.5 rounded-md border-gray-200 bg-white text-nordic placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro outline-none border" 
+                    id="latitude" 
+                    value={formData.latitude}
+                    onChange={handleInputChange}
+                    type="number" 
+                    step="any"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-nordic mb-1.5 font-sf-pro" htmlFor="longitude">Longitud</label>
+                  <input 
+                    className="w-full px-4 py-2.5 rounded-md border-gray-200 bg-white text-nordic placeholder-gray-400 focus:ring-1 focus:ring-mosque focus:border-mosque transition-all text-sm font-sf-pro outline-none border" 
+                    id="longitude" 
+                    value={formData.longitude}
+                    onChange={handleInputChange}
+                    type="number" 
+                    step="any"
+                  />
+                </div>
+              </div>
+              <div className="mt-2">
+                <p className="text-xs text-gray-500 mb-3 font-sf-pro italic">O haz clic en el mapa para seleccionar la ubicación:</p>
+                <LocationPicker 
+                  lat={formData.latitude} 
+                  lng={formData.longitude} 
+                  onChange={(lat, lng) => setFormData(prev => ({ ...prev, latitude: lat, longitude: lng }))}
                 />
               </div>
             </div>
